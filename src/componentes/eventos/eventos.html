@@ -1,0 +1,101 @@
+<div class="container py-4">
+  <div class="card mx-auto shadow-sm" style="max-width: 780px;">
+    <div class="card-header p-4">
+      <h5 class="mb-0">
+        <i class="fa-solid fa-calendar-plus me-2"></i>Crear evento
+      </h5>
+    </div>
+
+    <div class="card-body p-4">
+      <form class="row g-3" [formGroup]="crearEventoForm" (ngSubmit)="crearEvento()">
+        <div class="col-12 col-md-6">
+          <label class="form-label">Nombre:</label>
+          <input type="text" class="form-control" formControlName="nombre" />
+        </div>
+
+        <div class="col-12 col-md-6">
+          <label class="form-label">Ciudad:</label>
+          <input type="text" class="form-control" formControlName="ciudad" />
+        </div>
+
+        <div class="col-12">
+          <label class="form-label">Dirección:</label>
+          <input type="text" class="form-control" formControlName="direccion" />
+        </div>
+
+        <div class="col-12">
+          <label class="form-label">Descripción:</label>
+          <textarea class="form-control" rows="3" formControlName="descripcion"></textarea>
+        </div>
+
+        <div class="col-12 col-md-6">
+          <label class="form-label">Tipo de evento:</label>
+          <select class="form-select" formControlName="tipoEvento">
+            <option value="">Seleccione un tipo</option>
+            @for (item of tiposDeEvento; track $index) {
+              <option [value]="item">{{ item }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="col-12 col-md-6">
+          <label class="form-label">Fecha:</label>
+          <input type="date" class="form-control" formControlName="fecha" />
+        </div>
+
+        <div class="col-12 col-md-6">
+          <label class="form-label">Artista:</label>
+          <input type="text" class="form-control" formControlName="artista" />
+        </div>
+
+        <div class="col-12 col-md-6">
+          <label class="form-label">Estado del evento:</label>
+          <select class="form-select" formControlName="estadoEvento">
+            <option value="">Seleccione un estado</option>
+            @for (item of estadoEvento; track $index) {
+              <option [value]="item">{{ item }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="col-12 col-md-6">
+          <label class="form-label">Imagen:</label>
+          <input
+            type="file"
+            class="form-control"
+            accept="image/*"
+            (change)="onFileChange($event, 'portada')"
+          />
+        </div>
+
+        <div class="col-12 col-md-6">
+          <label class="form-label">Imagen localidades:</label>
+          <input
+            type="file"
+            class="form-control"
+            multiple
+            accept="image/*"
+            (change)="onFileChange($event, 'localidades')"
+          />
+        </div>
+
+        <div class="col-12">
+          <label class="form-label">Localidades:</label>
+          <div formArrayName="localidades" class="border rounded p-3 bg-light">
+            <!-- Aquí se agregarán dinámicamente las localidades -->
+          </div>
+        </div>
+
+        <div class="col-12 text-center pt-2">
+          <button
+            type="submit"
+            class="btn btn-primary px-4"
+            [disabled]="crearEventoForm.invalid"
+          >
+            <i class="fa-solid fa-plus me-2"></i>Crear evento
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
